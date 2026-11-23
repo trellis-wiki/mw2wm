@@ -1,0 +1,52 @@
+---
+type: transclusion
+title: infobox-country
+inputs:
+  conventional_long_name: {}
+  common_name: {}
+  image_flag: {}
+  image_coat: {}
+  national_motto: {}
+  national_anthem: {}
+  capital: {}
+  largest_city: {}
+  official_languages: {}
+  government_type: {}
+  leader_title1: {}
+  leader_name1: {}
+  leader_title2: {}
+  leader_name2: {}
+  sovereignty_type: {}
+  established_event1: {}
+  established_date1: {}
+  area_km2: {}
+  population_estimate: {}
+  population_census: {}
+  GDP_nominal: {}
+  currency: {}
+  time_zone: {}
+  calling_code: {}
+---
+{{infobox
+  name="${conventional_long_name}"
+  subtitle="${common_name}"
+  image="${image_flag}"
+  coat-of-arms="${image_coat}"
+  motto="${national_motto}"
+  anthem="${national_anthem}"
+  capital="${capital}"
+  largest-city="${largest_city}"
+  languages="${official_languages}"
+  government="${government_type}"
+  ${leader_title1}="${leader_name1}"
+  ${leader_title2}="${leader_name2}"
+  sovereignty="${sovereignty_type}"
+  ${established_event1}="${established_date1}"
+  area="${area_km2}"
+  population="${population_estimate}"
+  census="${population_census}"
+  gdp="${GDP_nominal}"
+  currency="${currency}"
+  timezone="${time_zone}"
+  calling-code="${calling_code}"
+}}

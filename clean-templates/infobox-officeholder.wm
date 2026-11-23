@@ -1,0 +1,57 @@
+---
+type: transclusion
+title: infobox-officeholder
+inputs:
+  name: {}
+  honorific_prefix: {}
+  honorific_suffix: {}
+  image: {}
+  caption: {}
+  office: {}
+  term_start: {}
+  term_end: {}
+  monarch: {}
+  predecessor: {}
+  successor: {}
+  birth_date: {}
+  birth_place: {}
+  death_date: {}
+  death_place: {}
+  residence: {}
+  nationality: {}
+  party: {}
+  spouse: {}
+  children: {}
+  parents: {}
+  mother: {}
+  father: {}
+  alma_mater: {}
+  profession: {}
+  religion: {}
+---
+{{infobox
+  name="${name}"
+  honorific="${honorific_prefix}"
+  image="${image}"
+  caption="${caption}"
+  office="${office}"
+  term="${term_start} - ${term_end}"
+  monarch="${monarch}"
+  predecessor="${predecessor}"
+  successor="${successor}"
+  born="${birth_date}"
+  birthplace="${birth_place}"
+  died="${death_date}"
+  deathplace="${death_place}"
+  residence="${residence}"
+  nationality="${nationality}"
+  party="${party}"
+  spouse="${spouse}"
+  children="${children}"
+  parents="${parents}"
+  mother="${mother}"
+  father="${father}"
+  education="${alma_mater}"
+  profession="${profession}"
+  religion="${religion}"
+}}

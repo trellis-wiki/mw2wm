@@ -2,8 +2,8 @@
 
 MediaWiki to WikiMark converter for the Trellis wiki engine
 (`trellis-wiki/trellis`). See `README.md` for fetching, surveying and
-converting. This repo is private because `wiki-pages.tar.gz` (the converted
-pages used by the Trellis tests and benchmarks) holds Nick's wiki. Keep
+converting. This repo is private because `wiki-pages.tar.gz` (an export of
+the converted pages; nothing in the code reads it) holds Nick's wiki. Keep
 private wiki content out of the public sibling repos (`wikimark`,
 `libwikimark`, `wikimark-python`).
 
@@ -23,6 +23,10 @@ private wiki content out of the public sibling repos (`wikimark`,
   `{{{arg}}}`, kebab-case template names, and headings starting at `#`
   (MediaWiki `== section ==` moves up one level). If a feature needs a
   MediaWiki pattern, design the WikiMark equivalent instead.
+
+Trellis's Docker image installs this repo from GitHub `main` anonymously,
+which fails while the repo is private: until that's settled, Trellis builds
+fail at the `mw2wm` step.
 
 ## Inputs and local data
 

@@ -2,7 +2,7 @@
 """
 Fetch a MediaWiki instance via its API into mw2wm/input/.
 
-Authenticates with the credentials in /home/coder/projects/.env
+Authenticates with the credentials in the environment
 (MEDIAWIKI_URL, MEDIAWIKI_USERNAME, MEDIAWIKI_PASSWORD), then
 downloads:
 
@@ -47,7 +47,7 @@ USER_AGENT = "mw2wm/0.1 (trellis-wiki migration)"
 def env(name: str, default: str | None = None) -> str:
     val = os.environ.get(name, default)
     if val is None:
-        sys.exit(f"error: {name} not set in environment; source .env first")
+        sys.exit(f"error: {name} not set in the environment")
     return val
 
 

@@ -12,9 +12,7 @@ See [PLAN.md](PLAN.md) for scope and sequencing.
 pages + files into `input/`:
 
 ```bash
-# Credentials come from ../env (the trellis-wiki convention)
-set -a && source /home/coder/projects/.env && set +a
-python3 tools/fetch.py
+python3 tools/fetch.py   # reads the variables below from the environment
 ```
 
 Required environment variables:

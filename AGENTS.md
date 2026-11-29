@@ -24,9 +24,8 @@ private wiki content out of the public sibling repos (`wikimark`,
   (MediaWiki `== section ==` moves up one level). If a feature needs a
   MediaWiki pattern, design the WikiMark equivalent instead.
 
-Trellis's Docker image installs this repo from GitHub `main` anonymously,
-which fails while the repo is private: until that's settled, Trellis builds
-fail at the `mw2wm` step.
+Trellis's Docker image doesn't include this repo, so it can stay private
+without breaking Trellis builds.
 
 ## Inputs and local data
 

@@ -1,6 +1,7 @@
 # Fetched wiki content — private, never commit
 input/
 output/
+*.tar.gz
 SURVEY.md
 
 # Test corpus — downloaded from external wikis

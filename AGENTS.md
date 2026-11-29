@@ -2,10 +2,10 @@
 
 MediaWiki to WikiMark converter for the Trellis wiki engine
 (`trellis-wiki/trellis`). See `README.md` for fetching, surveying and
-converting. This repo is private because `wiki-pages.tar.gz` (an export of
-the converted pages; nothing in the code reads it) holds Nick's wiki. Keep
-private wiki content out of the public sibling repos (`wikimark`,
-`libwikimark`, `wikimark-python`).
+converting. This repo is meant to be public, like its siblings (`wikimark`,
+`libwikimark`, `wikimark-python`). Never commit wiki content: no converted
+pages, exports, or real page names in code, tests or commit messages. Use
+invented names. Converted output and fetched input stay outside git.
 
 ## Conversion rules
 
@@ -24,8 +24,7 @@ private wiki content out of the public sibling repos (`wikimark`,
   (MediaWiki `== section ==` moves up one level). If a feature needs a
   MediaWiki pattern, design the WikiMark equivalent instead.
 
-Trellis's Docker image doesn't include this repo, so it can stay private
-without breaking Trellis builds.
+Trellis's Docker image doesn't include this repo.
 
 ## Inputs and local data
 

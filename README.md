@@ -75,4 +75,10 @@ Produces:
 - `output/assets/` — image and file binaries copied from `input/files/`
 - `output/CONVERSION.md` — report of unhandled constructs for human review
 
+Template pages whose names Trellis renders with a built-in module
+(`hatnote`, `infobox`, `coord`, `if` and the rest in
+`src/mw2wm/trellis_builtins.py`) are skipped: Trellis ignores a template
+page that shares a built-in's name. The report lists them as
+`trellis-builtin`. Pass `--keep-builtin-templates` to write them anyway.
+
 Re-run mw2wm after any fetch update — it's stateless.

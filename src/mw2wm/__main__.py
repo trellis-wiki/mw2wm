@@ -40,6 +40,7 @@ from . import convert_page
 from .convert import _build_template_library, _emit_frontmatter, _md_link_target
 from .report import Report
 from .templates import load_plugins, reset_plugins
+from .trellis_builtins import TRELLIS_BUILTINS
 
 
 @dataclass
@@ -399,7 +400,8 @@ def _rewrite_all_links(output_dir: Path, rewrite_map: dict[str, str]) -> int:
 def build(input_dir: Path, output_dir: Path,
           category_path_rules: list[CategoryPathRule] | None = None,
           redirect_stubs: bool = False,
-          nest_namespaces: set[str] | None = None) -> int:
+          nest_namespaces: set[str] | None = None,
+          keep_builtin_templates: bool = False) -> int:
     pages_src = input_dir / "pages"
     if not pages_src.is_dir():
         print(f"error: {pages_src} not found", file=sys.stderr)
@@ -424,6 +426,7 @@ def build(input_dir: Path, output_dir: Path,
     redirects = 0
     errors = 0
     skipped_ns: dict[str, int] = {}
+    skipped_builtins = 0
     relocated: dict[str, int] = {}
     # old_stem → folder/old_stem (for link rewriting)
     rewrite_map: dict[str, str] = {}
@@ -435,6 +438,17 @@ def build(input_dir: Path, output_dir: Path,
         if out_path is None:
             mw_ns = rel.parts[0] if rel.parts else "unknown"
             skipped_ns[mw_ns] = skipped_ns.get(mw_ns, 0) + 1
+            continue
+
+        # Trellis renders these names itself and ignores template pages
+        # that share them, so a converted page would only mislead.
+        if (not keep_builtin_templates
+                and output_dir / "templates" in out_path.parents
+                and out_path.stem in TRELLIS_BUILTINS):
+            report.add("trellis-builtin", title, out_path.stem)
+            skipped_builtins += 1
+            # Re-running into the same folder must not leave an old copy.
+            out_path.unlink(missing_ok=True)
             continue
 
         try:
@@ -511,6 +525,11 @@ def build(input_dir: Path, output_dir: Path,
         templates_dst.mkdir(parents=True, exist_ok=True)
         clean_count = 0
         for f in clean_dir.glob("*.wm"):
+            if not keep_builtin_templates and f.stem in TRELLIS_BUILTINS:
+                report.add("trellis-builtin", f"clean-templates / {f.name}", f.stem)
+                skipped_builtins += 1
+                (templates_dst / f.name).unlink(missing_ok=True)
+                continue
             shutil.copy2(f, templates_dst / f.name)
             clean_count += 1
         if clean_count:
@@ -557,6 +576,9 @@ def build(input_dir: Path, output_dir: Path,
         skipped_total = sum(skipped_ns.values())
         detail = ", ".join(f"{k}:{v}" for k, v in sorted(skipped_ns.items()))
         print(f"Skipped {skipped_total} MW infrastructure pages ({detail})")
+    if skipped_builtins:
+        print(f"Skipped {skipped_builtins} template pages that Trellis provides as built-ins "
+              f"(listed in CONVERSION.md; --keep-builtin-templates writes them)")
     if relocated:
         for folder, count in sorted(relocated.items()):
             print(f"  → {folder}/: {count} pages relocated")
@@ -592,13 +614,19 @@ def main(argv: list[str] | None = None) -> int:
         "--redirect-stubs", action="store_true", default=False,
         help="Write redirect stubs at old paths instead of rewriting links.",
     )
+    build_p.add_argument(
+        "--keep-builtin-templates", action="store_true", default=False,
+        help="Also write template pages whose names Trellis renders with a built-in "
+             "(Trellis ignores those pages).",
+    )
     args = parser.parse_args(argv)
     if args.cmd == "build":
         rules = [CategoryPathRule.parse(s) for s in args.cat_path_rules]
         return build(args.input_dir, args.output_dir,
                      category_path_rules=rules,
                      redirect_stubs=args.redirect_stubs,
-                     nest_namespaces={n.lower() for n in args.nest_namespaces})
+                     nest_namespaces={n.lower() for n in args.nest_namespaces},
+                     keep_builtin_templates=args.keep_builtin_templates)
     return 2
 
 
